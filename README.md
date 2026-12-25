@@ -8,7 +8,7 @@
 
 1. `Hallmoon_Setup.exe` herunterladen und starten.
 2. Der Launcher lädt das Spiel. Anhalten und später weiterladen geht jederzeit.
-3. Updates kommen danach von selbst.
+3. Gibt es ein Update, fragt dich der Launcher.
 
 Hallmoon ist noch früh in der Entwicklung. Es fehlt noch viel, und manches geht kaputt.
 
