@@ -1,42 +1,185 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hallmoon</title>
-<meta name="description" content="Du wachst 2055 neben deinem Wrack in einem Tal auf. Sammle, grab, bau, und setz deine Rakete Stück für Stück wieder zusammen."><meta name="theme-color" content="#150b26">
-<meta property="og:title" content="Hallmoon"><meta property="og:description" content="Ein Wrack, ein Tal, eine Rakete, die du selbst baust."><meta property="og:image" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/bilder/vorschau.jpg"><meta property="og:type" content="website">
-<link rel="icon" href="bilder/symbol.png"><link rel="preload" as="image" href="bilder/tal.jpg"><link rel="stylesheet" href="stil.css?v=b9af5b3d"></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hallmoon: Survival im Jahr 2055, für Windows</title>
+<meta name="description" content="2055. Dein Schiff liegt im Gras, du fängst im Unterhemd an. Sammle, grab, bau, und setz deine Rakete Teil für Teil wieder zusammen."><meta name="theme-color" content="#150b26">
+<meta property="og:title" content="Hallmoon"><meta property="og:description" content="Ein Wrack, ein Tal, eine Rakete aus zehn Teilen. Grab dich hoch bis zum Mond."><meta property="og:image" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/bilder/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Durch ein Loch im Fels sieht man ein grünes Tal mit dem Wrack der Heron 3"><meta property="og:url" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="bilder/symbol.png"><link rel="apple-touch-icon" href="bilder/symbol.png">
+<link rel="preload" as="font" type="font/ttf" href="schrift/Outfit-Black.ttf" crossorigin><link rel="preload" as="font" type="font/ttf" href="schrift/Outfit-Regular.ttf" crossorigin>
+<link rel="stylesheet" href="stil.css?v=fe7a8105">
+<script>/* Fels vor dem Tal nur, wenn das Geraet es kann. Nach 2,5 s ist das Tal in jedem Fall zu sehen */if(window.WebGLRenderingContext){document.documentElement.className='warte';setTimeout(function(){document.documentElement.classList.remove('warte')},2500)}</script></head>
 <body>
 <main>
-<section class="schicht" id="oben"><img src="bilder/tal.jpg" alt="Mason steht im hohen Gras vor dem abgestürzten Raumschiff Heron 3">
-  <a class="marke" href="#oben"><img src="bilder/symbol.png" alt="">Für Windows</a>
-  <div class="start"><h1>Hallmoon</h1>
-    <div class="unterzeile"><div class="laden"><a class="knopf pc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><button class="knopf zweit handy" data-teilen>Link an deinen PC schicken</button><p class="dazu">Launcher und Spiel in einem Download. Für Windows-PCs.</p></div>
-      <p>2055. Dein Schiff liegt im Gras, du hast ein Unterhemd an und zehn Teile einer Rakete vor dir.</p></div>
-    <p class="meldung" role="status"></p></div>
+<section id="oben">
+  <picture class="blick"><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/tal_hoch.webp"><img src="bilder/tal_mittel.webp" srcset="bilder/tal_mittel.webp 1600w,bilder/tal_quer.webp 2560w" sizes="100vw" fetchpriority="high" alt="Mason steht im hohen Gras vor dem abgestürzten Raumschiff Heron 3, dahinter Bäume und Berge"></picture>
+  <canvas id="fels" aria-hidden="true"></canvas><canvas id="brocken" aria-hidden="true"></canvas>
+  <a class="marke" href="#oben"><img src="bilder/symbol.png" width="60" height="60" alt="Hallmoon, nach oben"></a>
+  <p class="tipp" aria-hidden="true">Schlag auf den Fels</p>
+  <div class="titel"><h1>Hallmoon</h1>
+    <div class="unterzeile"><p>2055. Dein Schiff liegt im Gras, und du fängst im Unterhemd an.</p>
+      <div class="laden"><a class="knopf" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><p class="dazu">Launcher und Spiel in einem Download. Für&nbsp;Windows-PCs.</p><button class="knopf zweit handy" data-teilen>Link an deinen PC schicken</button><p class="meldung" role="status"></p></div></div></div>
 </section>
-<section class="schicht" id="hoehle"><img src="bilder/hoehle.jpg" loading="lazy" alt="Ein Trampelpfad führt durch hohes Gras zum Eingang einer Höhle"><div class="text"><h2>Der Boden gibt nach, wenn du schlägst</h2><p>Aus Ästen und Steinen wird deine erste Spitzhacke. Damit gräbst du überall: ein Loch, einen Keller, einen Gang quer durch den Hügel. Bäume fallen, Felsen brechen, und aus dem Holz baust du dein Haus Teil für Teil.</p></div></section>
-<section class="schicht" id="kupfer"><img src="bilder/kupfer.jpg" loading="lazy" alt="In der Höhle leuchten Kupferadern an der Wand"><div class="text"><h2>Unten ist es dunkel</h2><p>Kupfer steckt in den Wänden der Höhle, Eisen noch tiefer. Leuchtstäbe zeigen dir den Weg zurück. Und die Springer da unten warten nicht, bis du fertig bist.</p></div></section>
-<section class="flach" id="tasche"><div class="text"><h2>Deine Rakete ist das Bordbuch</h2><p>Jede Aufgabe füllt sie ein Stück. Zehn Teile hat sie, vier davon mit zusammen 80 Aufgaben kannst du heute spielen.</p></div><figure><img src="bilder/tasche.jpg" loading="lazy" alt="Die Tasche im Spiel: links die Rakete mit den Aufgaben, in der Mitte Mason, rechts Vorrat und Werkstatt"></figure></section>
-<section class="flach" id="ruestung"><h2>Vom Schrott zur Keramik</h2><div class="reihe" tabindex="0" aria-label="Vier Rüstungen"><img src="bilder/ruestungen.jpg" loading="lazy" alt="Mason in vier Rüstungen: Schrott, Kupfer, Stahl, Keramik"><ul><li>Schrott<span>Blech vom Wrack auf Gurten</span></li><li>Kupfer<span>Platten auf einer Lederjacke</span></li><li>Stahl<span>Brustpanzer über der Weste</span></li><li>Keramik<span>Kacheln gegen die Hitze</span></li></ul></div></section>
-<section class="schicht" id="mond"><img src="bilder/mond.jpg" loading="lazy" alt="Eine Rakete steht neben einer kleinen Basis auf dem Mond, am Himmel die Erde"><div class="text"><h2>Danach wird es still</h2><p>Kapitel 2 spielt auf dem Mond. Keine Luft, kein Geräusch außer deinem Atem, und eine Basis, die mit dir wächst.</p></div></section>
-<section class="flach" id="holen"><div><h2>Hol es dir</h2><a class="knopf pc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><button class="knopf zweit handy" data-teilen>Link an deinen PC schicken</button><p class="dazu">Launcher und Spiel in einem Download. Für Windows-PCs.</p><p class="meldung" role="status"></p>
+
+<section id="graben">
+  <div class="stufe"><div class="text"><h2>Grab, wohin du willst</h2><p>Aus Ästen und Steinen wird deine erste Spitzhacke. Damit gibt der Boden überall nach: ein Loch, ein Keller, ein Gang quer durch den Hügel.</p></div>
+    <picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/graben_hoch.webp"><img src="bilder/graben.webp" loading="lazy" alt="Mason steht im Unterhemd in einer Grube, die er neben dem Weg gegraben hat"></picture></div>
+  <div class="stufe"><picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/haus_hoch.webp"><img src="bilder/haus.webp" loading="lazy" alt="Mason vor einem selbst gebauten Haus aus weißen Platten mit offener Fensterklappe"></picture>
+    <div class="text"><h3>Bäume fallen, Felsen brechen</h3><p>Und aus dem Holz baust du dein Haus, Teil für Teil.</p></div></div>
+</section>
+
+<section class="voll" id="weg"><picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/weg_hoch.webp"><img src="bilder/weg_mittel.webp" srcset="bilder/weg_mittel.webp 1600w,bilder/weg_quer.webp 2560w" sizes="100vw" loading="lazy" alt="Ein Trampelpfad führt durch hohes Gras zum dunklen Eingang einer Höhle"></picture>
+  <div class="text"><h3>Der Pfad hört an der Höhle auf.</h3><p>Nimm Holz mit, daraus werden Leuchtstäbe.</p></div></section>
+
+<section class="voll" id="hoehle">
+  <picture class="fern"><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/hoehle_hoch.webp"><img src="bilder/hoehle_quer.webp" loading="lazy" alt="Eine Höhlenwand, an der ein Brocken mit Kupfer und türkisen Kristallen steckt"></picture>
+  <picture class="nah" aria-hidden="true"><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/hoehle_hoch.webp"><img src="bilder/hoehle_quer.webp" loading="lazy" alt=""></picture>
+  <div class="text"><h2>Unten ist es dunkel</h2><p>Kupfer steckt in den Wänden, Eisen noch tiefer. Leuchtstäbe zeigen dir den Weg zurück.</p><p class="hinweis" aria-hidden="true">Tipp an die Wand und steck einen.</p></div></section>
+
+<section class="voll" id="springer"><picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/springer_hoch.webp"><img src="bilder/springer_quer.webp" loading="lazy" alt="Mason im Unterhemd vor einem Springer, einer vierbeinigen Maschine mit gelbem Licht unter dem Bauch"></picture>
+  <div class="text"><h2>Springer warten nicht, bis du fertig bist</h2><p>Weich dem Sprung aus. Nach der Landung zählt jeder Treffer doppelt.</p></div></section>
+
+<section id="ruestung"><div class="text"><h2>Vom Schrott zur Keramik</h2><p>Schrott und Kupfer baust du heute schon. Stahl und Keramik kommen mit den nächsten Teilen der Rakete.</p></div>
+  <div class="anprobe" role="group" aria-label="Rüstung anprobieren"><input type="radio" name="r" id="r1"><input type="radio" name="r" id="r2" checked><input type="radio" name="r" id="r3"><input type="radio" name="r" id="r4">
+    <ul class="figuren"><li><img src="bilder/ruestung_1.webp" loading="lazy" alt="Mason im Unterhemd mit rostigen Blechen auf Brust, Arm und Bein"><div><h3>Schrott</h3><p>Blech vom Wrack auf Gurten</p></div></li><li><img src="bilder/ruestung_2.webp" loading="lazy" alt="Mason in dunkler Lederjacke mit glänzenden Kupferplatten"><div><h3>Kupfer</h3><p>Platten auf einer Lederjacke</p></div></li><li><img src="bilder/ruestung_3.webp" loading="lazy" alt="Mason mit Brustpanzer aus Stahl über einer grünen Weste"><div><h3>Stahl</h3><p>Brustpanzer über der Weste</p></div></li><li><img src="bilder/ruestung_4.webp" loading="lazy" alt="Mason in heller Jacke mit schwarzen Keramikkacheln und orangen Gurten"><div><h3>Keramik</h3><p>Kacheln gegen die Hitze</p></div></li></ul>
+    <div class="wahl"><label for="r1">Schrott</label><label for="r2">Kupfer</label><label for="r3">Stahl</label><label for="r4">Keramik</label></div></div></section>
+
+<section id="rakete"><div class="text"><h2>Deine Rakete ist das Bordbuch</h2><p>Jede Aufgabe füllt sie ein Stück. Zehn Teile hat sie, vier davon mit zusammen 80 Aufgaben kannst du heute spielen.</p></div>
+  <picture><source media="(max-width:600px)" srcset="bilder/bordbuch.webp" width="500" height="994"><img src="bilder/tasche.webp" width="1872" height="1018" loading="lazy" alt="Die Tasche im Spiel: links die Rakete mit zehn Teilen und den Aufgaben zu Teil 4, Kupfer"></picture></section>
+
+<section class="voll" id="mond"><video muted playsinline preload="none" aria-label="Film aus dem Spiel ohne Ton: Eine Rakete hebt neben einer Mondbasis ab und fliegt an der Erde vorbei"></video><noscript><style>#mond{background:url(bilder/mond_quer.webp) center/cover}</style></noscript>
+  <div class="text"><h2>Danach wird es still</h2><p>Kapitel 2 spielt auf dem Mond. Keine Luft, kein Geräusch außer deinem Atem, und eine Basis, die mit dir wächst.</p></div></section>
+
+<section id="holen"><div><h2>Hol es dir</h2>
+  <div class="laden"><a class="knopf" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><p class="dazu">Launcher und Spiel in einem Download. Für&nbsp;Windows-PCs.</p><button class="knopf zweit handy" data-teilen>Link an deinen PC schicken</button><p class="meldung" role="status"></p></div>
   <p class="klein">Hallmoon ist noch früh in der Entwicklung. Es fehlt noch viel, manches geht kaputt, und es kommt laufend etwas dazu. Mehrspieler auf der Erde ist in Arbeit.</p><p class="klein">Du brauchst einen PC mit Windows 10 oder 11, 64 Bit, und rund 13 GB freien Platz. Getestet ist Hallmoon bisher auf einem PC mit 16 GB Arbeitsspeicher und einer Grafikkarte mit 8 GB.</p></div>
-  <ol><li><div><b>Setup starten</b><p>Du lädst eine kleine Datei, das ist der Launcher. Doppelklick, Ordner aussuchen, fertig.</p></div></li>
-  <li><div><b>Falls Windows nachfragt</b><p>Bei neuen Programmen zeigt Windows manchmal eine blaue Warnung. Hast du die Datei von dieser Seite, dann klick auf „Weitere Informationen“ und „Trotzdem ausführen“.</p></div></li>
-  <li><div><b>Der Launcher holt das Spiel</b><p>Du kannst jederzeit anhalten und später weiterladen. Updates kommen danach auch über den Launcher.</p></div></li></ol></section>
+  <ol><li><div><h3>Setup starten</h3><p>Du lädst eine kleine Datei, das ist der Launcher. Doppelklick, Ordner aussuchen, fertig.</p></div></li>
+  <li><div><h3>Falls Windows nachfragt</h3><p>Bei neuen Programmen zeigt Windows manchmal eine blaue Warnung. Hast du die Datei von dieser Seite, dann klick auf „Weitere Informationen“ und „Trotzdem ausführen“.</p></div></li>
+  <li><div><h3>Der Launcher holt das Spiel</h3><p>Du kannst jederzeit anhalten und später weiterladen. Updates kommen danach auch über den Launcher.</p></div></li></ol></section>
 </main>
-<footer><span>© 2026 Hallmoon</span><span>Diese Seite setzt keine Cookies und zählt keine Besucher. Sie liegt bei GitHub.</span></footer>
-<svg class="rakete" viewBox="0 0 60 470" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3d"/><stop offset=".45" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2bf0"/></linearGradient><clipPath id="c"><rect id="f" x="0" y="470" width="60" height="470"/></clipPath></defs><g id="r"></g></svg>
+<footer><span>© 2026 Hallmoon</span><span>Alle Bilder stammen aus dem Spiel.</span><span>Diese Seite setzt keine Cookies und zählt keine Besucher. Sie liegt bei GitHub.</span></footer>
+<svg class="rakete" viewBox="0 0 84 500" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="490" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3d"/><stop offset=".42" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2bf0"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffc56b"/><stop offset="1" stop-color="#ff6a2e" stop-opacity="0"/></linearGradient><clipPath id="c"><rect id="f" width="84" height="500" y="500"/></clipPath></defs>
+  <path class="feuer" d="M30 474Q18 560 42 700Q66 560 54 474Z" fill="url(#fg)" style="transform-origin:42px 474px"/><g id="leer" fill="rgba(34,20,58,.82)" stroke="rgba(255,255,255,.42)" stroke-width="1.5"></g><g id="farbe" fill="url(#g)" clip-path="url(#c)"></g><g class="blitz" id="blitz"></g><circle cx="42" cy="112" r="7.5" fill="#5fb4e8" stroke="#1c0f31" stroke-width="3"/></svg>
 <script src="einstellung.js"></script>
 <script>
 (function(){
-  var handy=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
-  document.querySelectorAll('.handy').forEach(function(a){if(handy)a.style.display='inline-block'});
-  function sag(t){document.querySelectorAll('.meldung').forEach(function(m){m.textContent=t})}
-  document.querySelectorAll('[data-setup]').forEach(function(a){a.href=window.HALLMOON.setup;a.addEventListener('click',function(ev){if(handy){ev.preventDefault();sag('Hallmoon läuft nur auf Windows-PCs. Öffne diese Seite am PC und klick dort auf Download.');return}sag('Der Download läuft. Danach die Datei Hallmoon_Setup öffnen.');if(a.closest('#oben'))setTimeout(function(){document.getElementById('holen').scrollIntoView()},900)})});
-  document.querySelectorAll('[data-teilen]').forEach(function(b){b.addEventListener('click',function(){var u=location.href.split('#')[0];if(navigator.share)navigator.share({title:'Hallmoon',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){sag('Link kopiert.')});else sag(u)})});
-  // Rakete: zehn Teile, unten Flossen, oben Spitze
-  var r=document.getElementById('r'),n='http://www.w3.org/2000/svg',leer='',i;function halb(y){return y<100?17*Math.sqrt(Math.max(0,1-Math.pow((100-y)/100,2))):y<410?17:17+11*Math.pow((y-410)/50,1.2)}
-  for(i=0;i<10;i++){var o=i*46,u=o+42.5,p=[],k,y;for(k=0;k<=10;k++){y=o+(u-o)*k/10;p.push((30-halb(y)).toFixed(1)+','+y.toFixed(1))}for(k=10;k>=0;k--){y=o+(u-o)*k/10;p.push((30+halb(y)).toFixed(1)+','+y.toFixed(1))}leer+='M'+p.join('L')+'Z'}
-  [['rgba(255,255,255,.2)',''],['url(#g)','url(#c)']].forEach(function(s){var e=document.createElementNS(n,'path');e.setAttribute('d',leer);e.setAttribute('fill',s[0]);if(s[1])e.setAttribute('clip-path',s[1]);r.appendChild(e)});
-  var f=document.getElementById('f');function voll(){var d=document.documentElement,t=Math.min(1,d.scrollTop/Math.max(1,d.scrollHeight-innerHeight));f.setAttribute('y',470*(1-(.08+.92*t)))}addEventListener('scroll',voll,{passive:true});addEventListener('resize',voll);voll();
+'use strict';
+var ein=function(s){return document.querySelector(s)},alle=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))},wurzel=document.documentElement;
+var ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,hoch=matchMedia('(max-aspect-ratio:1/1),(max-width:760px)');
+
+/* Download und Teilen */
+var handy=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+if(handy)wurzel.classList.add('am-handy');
+if(matchMedia('(pointer:coarse)').matches)ein('.tipp').textContent='Tipp auf den Fels';else ein('.hinweis').textContent='Klick an die Wand und steck einen.';
+function sag(b,t){alle('.meldung').forEach(function(m){m.textContent=''});b.closest('.laden').querySelector('.meldung').textContent=t}
+alle('[data-setup]').forEach(function(a){if(window.HALLMOON)a.href=HALLMOON.setup;a.addEventListener('click',function(ev){
+  if(handy){ev.preventDefault();sag(a,'Hallmoon läuft nur auf Windows-PCs. Öffne diese Seite am PC und klick dort auf Download.');var t=a.closest('.laden').querySelector('[data-teilen]');t.classList.remove('ruf');void t.offsetWidth;t.classList.add('ruf');return}
+  alle('.meldung').forEach(function(m){m.textContent='Der Download läuft. Danach die Datei Hallmoon_Setup öffnen.'});if(a.closest('#oben'))setTimeout(function(){ein('#holen').scrollIntoView()},900)})});
+alle('[data-teilen]').forEach(function(b){b.addEventListener('click',function(){var u=location.href.split('#')[0];
+  if(navigator.share)navigator.share({title:'Hallmoon',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){sag(b,'Link kopiert.')},function(){sag(b,u)});else sag(b,u)})});
+
+/* Rakete: zehn Teile, unten Flossen, oben Spitze */
+var rak=ein('.rakete'),ns='http://www.w3.org/2000/svg',pfade=[],i;
+function halb(y){return y<150?19*Math.pow(Math.max(0,1-Math.pow((150-y)/150,2)),.62):19}
+for(i=0;i<10;i++){var o=i*47,u=o+44,l=[],r=[],k,y;for(k=0;k<=12;k++){y=o+(u-o)*k/12;l.push((42-halb(y)).toFixed(1)+','+y.toFixed(1));r.unshift((42+halb(y)).toFixed(1)+','+y.toFixed(1))}pfade.unshift('M'+l.concat(r).join('L')+'Z'+(i==9?'M21 398L21 467L2 486L2 446Q6 414 21 398ZM63 398L63 467L82 486L82 446Q78 414 63 398Z':''))}
+['leer','farbe','blitz'].forEach(function(g){pfade.forEach(function(d){var e=document.createElementNS(ns,'path');e.setAttribute('d',d);document.getElementById(g).appendChild(e)})});
+var fuell=document.getElementById('f'),blitz=document.getElementById('blitz').children,voll=-1,mond=ein('#mond'),geflogen=false;
+function lesen(){var s=window.pageYOffset,h=innerHeight,ziel=mond.offsetTop-h*.55,t=Math.max(0,Math.min(1,s/Math.max(1,ziel))),teile=Math.floor(t*10+.001);
+  fuell.setAttribute('y',(488*(1-t)).toFixed(1));rak.classList.toggle('da',s>h*.22);
+  if(voll>=0&&teile>voll&&blitz[teile-1]){var b=blitz[teile-1];b.classList.remove('an');void b.getBoundingClientRect();b.classList.add('an')}voll=teile;
+  if(t>=1&&!geflogen){geflogen=true;rak.classList.add('los')}else if(t<.97&&geflogen){geflogen=false;rak.classList.remove('los')}}
+addEventListener('scroll',lesen,{passive:true});addEventListener('resize',lesen);lesen();
+
+/* Mond: der Film laedt erst kurz vorher und laeuft einmal, wenn man da ist */
+var film=ein('#mond video');function art(){return 'bilder/mond_'+(hoch.matches?'hoch':'quer')}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,b){if(e[0].isIntersecting){b.disconnect();film.poster=art()+'.webp';if(!ruhig){film.src=art()+'.mp4';film.preload='auto';film.load()}}},{rootMargin:'1400px'}).observe(film);
+  if(!ruhig)new IntersectionObserver(function(e){if(e[0].intersectionRatio>=.4){film.muted=true;var p=film.play();if(p)p.catch(function(){})}else if(!e[0].isIntersecting&&film.src){film.pause();film.currentTime=0}},{threshold:[0,.4]}).observe(film)}
+
+/* Hoehle: Leuchtstaebe */
+(function(){var h=ein('#hoehle'),nah=ein('#hoehle .nah'),st=[],lauf=false;
+  function malen(){var jetzt=performance.now(),rest=false,b=Math.max(h.clientWidth,h.clientHeight);nah.style.setProperty('--licht',st.map(function(s,n){var a=Math.min(1,(jetzt-s.t)/700);a=1-Math.pow(1-a,3);if(a<1)rest=true;var r=b*(hoch.matches?.36:.27)*a*(s.r||1);return 'radial-gradient(circle '+r.toFixed(0)+'px at '+(s.x*100).toFixed(2)+'% '+(s.y*100).toFixed(2)+'%,#000 0,rgba(0,0,0,.82) 22%,rgba(0,0,0,.38) 52%,transparent 100%)'}).join(','));lauf=rest;if(rest)requestAnimationFrame(malen)}
+  function steck(x,y,r){if(st.length>5){var weg=st.shift();weg.e.remove()}var e=document.createElement('i');e.className='stab';e.style.left=x*100+'%';e.style.top=y*100+'%';e.style.setProperty('--w',(Math.random()*26-13).toFixed(0)+'deg');h.appendChild(e);st.push({x:x,y:y,r:r,e:e,t:performance.now()-(ruhig?9e3:0)});if(!lauf){lauf=true;malen()}}
+  h.addEventListener('click',function(ev){var b=h.getBoundingClientRect();steck((ev.clientX-b.left)/b.width,(ev.clientY-b.top)/b.height);h.querySelector('.hinweis').style.opacity=0});
+  if(hoch.matches)steck(.36,.8,1.15);else steck(.71,.83,1.1)})();
+
+/* Anfang: Fels vor dem Tal. Jeder Schlag bricht Brocken heraus, so wie im Spiel */
+(function(){
+  var sek=ein('#oben'),cF=ein('#fels'),cB=ein('#brocken'),gl=null,bild=new Image(),fertig=false;
+  function auf(){wurzel.classList.remove('warte')}
+  try{gl=cF.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'})}catch(e){}
+  if(!gl)return auf();
+  bild.onerror=auf;bild.onload=function(){var schrift=document.fonts&&document.fonts.ready||Promise.resolve();Promise.race([schrift,new Promise(function(r){setTimeout(r,900)})]).then(function(){try{los()}catch(e){sek.classList.remove('fels');if(window.console)console.warn('Fels aus:',e.message)}auf()})};bild.src='bilder/fels_'+(hoch.matches?'hoch':'quer')+'.webp';
+  cF.addEventListener('webglcontextlost',function(e){e.preventDefault();sek.classList.remove('fels')});
+  var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',
+  FS=['precision highp float;uniform vec2 uG,uR,uV;uniform float uZ,uD,uU,uK;uniform vec4 uF;uniform sampler2D tA,tB,tF;',
+  'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}',
+  'float n(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+  'vec4 z(vec2 i){return texture2D(tA,(i+.5)/uG);}float li(vec2 p){return texture2D(tB,p/uG).r;}',
+  /* Stein aus dem Spielbild, am Rand gespiegelt */
+  'vec3 st(vec2 q){vec2 u=q*uF.xy+uF.zw;u=1.-abs(mod(u,2.)-1.);return texture2D(tF,u).rgb;}float lu(vec2 q){return dot(st(q),vec3(.33));}',
+  /* x: Abstand zum Rand der Oeffnung (plus heisst offen), y: zum naechsten Riss, beides in Zellen. z: Licht auf der Bruchflaeche, w: Ton des Brockens */
+  'vec4 wand(vec2 p){vec2 w=vec2(n(p*1.7),n(p*1.7+17.))-.5;w+=.32*(vec2(n(p*4.7+3.),n(p*4.7+31.))-.5)+.1*(vec2(n(p*13.),n(p*13.+9.))-.5);p+=w*.56;vec2 b=floor(p),f=p-b,mg=vec2(0),mr=vec2(0);float md=9.;vec4 me=vec4(0);',
+  'for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec4 c=z(b+g);vec2 r=g+c.xy-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=g;me=c;}}',
+  'float a=3.,k=3.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=mg+vec2(float(i),float(j));vec4 c=z(b+g);vec2 r=g+c.xy-f,q=r-mr;float l=length(q);if(l>.001){float d=dot(.5*(mr+r),q/l);if((c.z>.5)!=(me.z>.5))a=min(a,d);k=min(k,d+1.2*(1.-min(1.,c.w+me.w)));}}',
+  'return vec4(me.z>.5?a:-a,k,dot(mr,vec2(-.34,.94)),fract(me.x*7.3+me.y*3.1));}',
+  'void main(){vec2 q=vec2(gl_FragCoord.x,uR.y*uD-gl_FragCoord.y)/uD,p=q/uZ+2.;float px=1./(uZ*uD);vec4 v=wand(p);vec3 nacht=vec3(.075,.036,.14);',
+  'float L=li(p);vec2 R=vec2(li(p+vec2(.7,0))-li(p-vec2(.7,0)),li(p+vec2(0,.7))-li(p-vec2(0,.7)));R/=max(length(R),.001);',
+  'vec3 f=st(q);float fein=lu(q*1.7+vec2(90.,40.)),da=smoothstep(uU-.05*uR.y,uU+.15*uR.y,q.y);',
+  'vec2 B=vec2(lu(q+vec2(2.,0))-lu(q-vec2(2.,0)),lu(q+vec2(0,2.))-lu(q-vec2(0,2.)));float re=clamp(1.-dot(B,R)*3.4,.5,1.7);',
+  'vec3 tag=vec3(1.14,1.08,.96),bruch=vec3(.66,.61,.55)*(.3+1.75*fein*fein+.5*fein);',
+  'vec3 wa=mix(vec3(dot(f,vec3(.33))),f,.8)*(.23+1.36*L*L*tag+.2*L)*re+nacht*.14;float e=-v.x,lip=(1.-smoothstep(.0,.07+.13*n(p*2.3),e))*step(0.,e);wa=mix(wa,bruch*(.16+.95*L)*clamp(.62+.75*dot(R,vec2(.34,-.94)),.12,1.3),lip);',
+  'wa*=mix(.14,1.,smoothstep(px*.6,px*.6+.05,v.y));wa=mix(wa,nacht*(.62+.8*fein),da*.95);',
+  'if(v.x<-px){gl_FragColor=vec4(wa,1.);return;}',
+  'vec4 b=wand(uV+(p-uV)*uK+vec2(.3,.17));float so=.46+.72*dot(R,vec2(.34,-.94))+.5*b.z+.22*(b.w-.5);',
+  'vec3 inn=bruch*mix(.2,1.3,clamp(so,0.,1.))*tag;inn=mix(inn,inn*vec3(.62,.6,.72),smoothstep(.0,.9,-b.x));inn*=mix(.35,1.,smoothstep(0.,.05,b.y+.0));inn=mix(inn,nacht,da*.6);',
+  'float off=smoothstep(-px*.7,px*.7,b.x),sch=.55*(1.-smoothstep(0.,.5,b.x)),vo=smoothstep(-px*.7,px*.7,v.x);vec4 hin=mix(vec4(inn,1.),vec4(vec3(.02,.01,.04)*sch,sch),off);gl_FragColor=mix(vec4(wa,1.),hin,vo);}'].join('\n');
+  function bau(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
+  function los(){
+    var pr=gl.createProgram();gl.attachShader(pr,bau(gl.VERTEX_SHADER,VS));gl.attachShader(pr,bau(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('Link');gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var ort0=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(ort0);gl.vertexAttribPointer(ort0,2,gl.FLOAT,false,0,0);
+    var U={};['uG','uR','uV','uZ','uD','uU','uK','uF','tA','tB','tF'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+    function stoff(e,f){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+e);gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,f]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,p[0],p[1])})}
+    stoff(0,gl.NEAREST);stoff(1,gl.LINEAR);stoff(2,gl.LINEAR);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,bild);gl.uniform1i(U.tA,0);gl.uniform1i(U.tB,1);gl.uniform1i(U.tF,2);
+    var ctx=cB.getContext('2d'),W,H,Z,D,sp,ze,Zl,lichtJ,lichtZ,unten,mx=0,my=0,zx=0,zy=0,teile=[],staub=[],wackel=0,plan=[],laeuft=false,letzte=0,muster=ctx.createPattern(bild,'repeat'),saat=7;
+    function zuf(){saat=(saat*16807)%2147483647;return (saat-1)/2147483646}
+    function masse(){W=sek.clientWidth;H=sek.clientHeight;D=Math.min(window.devicePixelRatio||1,W<700?2:W>1700?1:1.5);Z=W<H?Math.max(34,Math.min(64,W/9.5)):Math.max(46,Math.min(104,W/25));sp=Math.ceil(W/Z)+4;ze=Math.ceil(H/Z)+4;
+      [cF,cB].forEach(function(c){c.width=Math.round(W*D);c.height=Math.round(H*D)});gl.viewport(0,0,cF.width,cF.height);
+      unten=ein('h1').getBoundingClientRect().top-sek.getBoundingClientRect().top;
+      var a=bild.width/bild.height,s=W/H>a?bild.width/W:bild.height/H;gl.uniform4f(U.uF,s/bild.width,s/bild.height,(1-W*s/bild.width)/2,(1-H*s/bild.height)/2);
+      gl.uniform2f(U.uG,sp,ze);gl.uniform2f(U.uR,W,H);gl.uniform1f(U.uZ,Z);gl.uniform1f(U.uD,D);gl.uniform1f(U.uU,unten);gl.uniform1f(U.uK,W<H?1.09:1.115);
+      saat=W<H?11:7;Zl=[];for(var i=0;i<sp*ze;i++)Zl.push({x:.2+.6*zuf(),y:.2+.6*zuf(),o:0,r:0,z:zuf()});lichtJ=new Float32Array(sp*ze);lichtZ=new Float32Array(sp*ze)}
+    function ort(i){var c=Zl[i];return [((i%sp)+c.x-2)*Z,(Math.floor(i/sp)+c.y-2)*Z]}
+    function zellen(){var d=new Uint8Array(sp*ze*4);Zl.forEach(function(c,i){d[i*4]=c.x*255;d[i*4+1]=c.y*255;d[i*4+2]=c.o?255:0;d[i*4+3]=c.r*255});gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sp,ze,0,gl.RGBA,gl.UNSIGNED_BYTE,d);
+      var off=[];Zl.forEach(function(c,i){if(c.o)off.push([i%sp,Math.floor(i/sp)])});for(var i=0;i<sp*ze;i++){var x=i%sp,y=Math.floor(i/sp),s=0;for(var k=0;k<off.length;k++){var a=off[k][0]-x,b=off[k][1]-y,q=a*a+b*b;if(q<30)s+=Math.exp(-q/5.4)}lichtZ[i]=1-Math.exp(-s/7.5)}}
+    function licht(a){var d=new Uint8Array(sp*ze);for(var i=0;i<d.length;i++){lichtJ[i]+=(lichtZ[i]-lichtJ[i])*a;d[i]=lichtJ[i]*255}gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,sp,ze,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,d)}
+    function form(i){/* Umriss des Brockens: die Flaeche, die naeher an dieser Zelle liegt als an den Nachbarn */
+      var m=ort(i),p=[[-Z,-Z],[Z,-Z],[Z,Z],[-Z,Z]],x=i%sp,y=Math.floor(i/sp);for(var b=-1;b<=1;b++)for(var a=-1;a<=1;a++){if(!a&&!b||x+a<0||x+a>=sp||y+b<0||y+b>=ze)continue;var k=ort((y+b)*sp+x+a),nx=k[0]-m[0],ny=k[1]-m[1],c=(nx*nx+ny*ny)/2,q=[];for(var j=0;j<p.length;j++){var u=p[j],v=p[(j+1)%p.length],du=u[0]*nx+u[1]*ny-c,dv=v[0]*nx+v[1]*ny-c;if(du<=0)q.push(u);if(du<0!==dv<0){var t=du/(du-dv);q.push([u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t])}}p=q}return p}
+    function brich(i,sx,sy,w){var c=Zl[i];if(c.o)return;c.o=1;if(ruhig||w<=0)return;var m=ort(i),f=form(i),dx=m[0]-sx,dy=m[1]-sy,l=Math.hypot(dx,dy)||1;var a=W<H?2:3;for(var k=0;k<a;k++){var g=[.74,.5,.34][k]*(.8+.35*Math.random()),ox=k?(Math.random()-.5)*Z*.8:0,oy=k?(Math.random()-.5)*Z*.8:0;teile.push({x:m[0]+ox,y:m[1]+oy,f:rauh(f,g),stein:1,mx:-Math.random()*400,my:-Math.random()*400,vx:dx/l*(60+190*Math.random())*w+(Math.random()-.5)*90,vy:dy/l*120*w-(70+250*Math.random())*w,d:0,vd:(Math.random()-.5)*(k?11:6),s:1,vs:.05+Math.random()*.45,h:.6+.4*Math.random()})}}
+    function rauh(f,g){var r=[];f.forEach(function(p,j){var q=f[(j+1)%f.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]);r.push([p[0]*g*(.86+.2*Math.random()),p[1]*g*(.86+.2*Math.random())]);if(l>Z*.3)[.33,.68].forEach(function(t){var b=.9+.22*Math.random();r.push([(p[0]+(q[0]-p[0])*t)*g*b,(p[1]+(q[1]-p[1])*t)*g*b])})});return r}
+    function haengt(sx,sy,w){/* was keine Verbindung zum Rand mehr hat, faellt mit herunter */
+      var da=new Uint8Array(sp*ze),st=[],i;for(i=0;i<sp*ze;i++){var x=i%sp,y=Math.floor(i/sp);if((!x||!y||x==sp-1||y==ze-1)&&!Zl[i].o){da[i]=1;st.push(i)}}while(st.length){i=st.pop();[1,-1,sp,-sp].forEach(function(d){var k=i+d;if(k>=0&&k<sp*ze&&!da[k]&&!Zl[k].o){da[k]=1;st.push(k)}})}for(i=0;i<sp*ze;i++)if(!da[i])brich(i,sx,sy,w)}
+    function schlag(x,y,r,w,ziel){var n=0;Zl.forEach(function(c,i){var m=ort(i),d=Math.hypot(m[0]-x,m[1]-y);if(m[1]<unten+Z*.35&&(ziel?ziel(m[0],m[1],c.z):d<r*(.72+.5*c.z))){if(!c.o)n++;brich(i,x,y,w)}else if(!ziel&&d<r*2.1)c.r=Math.max(c.r,1-d/(r*2.5))});haengt(x,y,w);
+      if(w>0&&!ruhig){wackel=Math.max(wackel,n?w:.35);for(var i=0;i<(n?14:7);i++)staub.push({x:x+(Math.random()-.5)*r*1.5,y:y+(Math.random()-.5)*r*1.5,vx:(Math.random()-.5)*150,vy:-20-Math.random()*70,r:Z*(.3+Math.random()*.6),a:.34,t:0});for(i=0;i<16;i++)teile.push({x:x+(Math.random()-.5)*r,y:y+(Math.random()-.5)*r,f:[[-3,-2],[2,-4],[4,2],[-1,4]].map(function(p){var g=.5+Math.random();return [p[0]*g,p[1]*g]}),vx:(Math.random()-.5)*620,vy:-80-Math.random()*420,d:0,vd:9,s:1,vs:0,h:1})}
+      zellen();wach();return n}
+    function bildlauf(t){var dt=Math.min(.033,(t-letzte)/1000||.016);letzte=t;var aktiv=false;
+      while(plan.length&&plan[0].t<=t){var p=plan.shift();p.f()}if(plan.length)aktiv=true;
+      mx+=(zx-mx)*Math.min(1,dt*7);my+=(zy-my)*Math.min(1,dt*7);if(Math.abs(zx-mx)+Math.abs(zy-my)>.002)aktiv=true;
+      var rest=0;for(var i=0;i<lichtJ.length;i++)rest=Math.max(rest,Math.abs(lichtZ[i]-lichtJ[i]));if(rest>.004){licht(ruhig?1:Math.min(1,dt*9));aktiv=true}
+      var by=unten*.5,bx=W*.5;gl.uniform2f(U.uV,(bx+mx*W*.34)/Z+2,(by+my*unten*.5)/Z+2);gl.drawArrays(gl.TRIANGLES,0,3);
+      ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
+      staub=staub.filter(function(s){s.t+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=.94;s.r+=dt*Z*1.3;var a=s.a*Math.pow(1-s.t/1.1,2);if(s.t>1.1)return false;var g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);g.addColorStop(0,'rgba(196,184,164,'+a+')');g.addColorStop(1,'rgba(196,184,164,0)');ctx.fillStyle=g;ctx.fillRect(s.x-s.r,s.y-s.r,s.r*2,s.r*2);return true});
+      teile=teile.filter(function(s){s.vy+=1750*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.d+=s.vd*dt;s.s+=s.vs*dt;if(s.y>H+Z*2)return false;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.d);ctx.scale(s.s,s.s);ctx.beginPath();s.f.forEach(function(p,j){j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.save();ctx.translate(s.mx||0,s.my||0);ctx.fillStyle=muster;ctx.fill();ctx.restore();if(s.stein){ctx.save();ctx.clip();ctx.rotate(-s.d);var g=ctx.createLinearGradient(Z*.14,-Z*.42,-Z*.1,Z*.42);g.addColorStop(0,'rgba(240,226,202,'+(.62*s.h).toFixed(2)+')');g.addColorStop(.42,'rgba(120,108,100,.12)');g.addColorStop(.62,'rgba(24,16,32,.6)');g.addColorStop(1,'rgba(10,5,18,.94)');ctx.fillStyle=g;ctx.fillRect(-Z*2,-Z*2,Z*4,Z*4);ctx.restore()}else{ctx.fillStyle='rgba(205,190,165,.8)';ctx.fill()}ctx.restore();return true});
+      if(teile.length||staub.length)aktiv=true;
+      if(wackel>.01){wackel*=Math.pow(.0009,dt);var a=wackel*7,k='translate('+(Math.random()-.5)*a+'px,'+(Math.random()-.5)*a+'px)';cF.style.transform=k;aktiv=true}else if(wackel){wackel=0;cF.style.transform=''}
+      if(aktiv)requestAnimationFrame(bildlauf);else laeuft=false}
+    function wach(){if(!laeuft){laeuft=true;letzte=performance.now();requestAnimationFrame(bildlauf)}}
+    function ziel(x,y,z){var h=W<H,cx=W*.5,oben=h?H*.028:-Z*.2,cy=(oben+unten)/2,rx=W*.5-(h?Z*.12:Z*.75),ry=(unten-oben)/2+Z*(h?.3:.1),a=Math.pow(Math.abs(x-cx)/rx,h?4.6:3.8)+Math.pow(Math.abs(y-cy)/ry,h?4.2:3);return a<1.02+(z-.5)*(h?.8:.46)}
+    function anfang(sofort){masse();zellen();lichtJ.set(lichtZ);
+      if(sofort){schlag(W*.5,unten*.5,1,0,ziel);lichtJ.set(lichtZ);licht(1);wach();return}
+      licht(1);var t=performance.now(),r=Math.min(W,unten)*.2;plan=[{t:t+420,f:function(){schlag(W*(W<H?.42:.44),unten*.52,r*.9,.7)}},{t:t+900,f:function(){schlag(W*(W<H?.62:.6),unten*.42,r*1.25,1)}},{t:t+1420,f:function(){schlag(W*.5,unten*.5,1,1.5,ziel)}}];wach()}
+    sek.classList.add('fels');anfang(ruhig||window.pageYOffset>innerHeight*.5||/[?&]offen/.test(location.search));fertig=true;
+    sek.addEventListener('click',function(ev){if(ev.target.closest('a,button')||plan.length)return;var b=sek.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;if(schlag(x,y,Z*1.15,.55)){ein('.tipp').classList.add('weg');if(navigator.vibrate)navigator.vibrate(14)}});
+    if(matchMedia('(hover:hover)').matches&&!ruhig)sek.addEventListener('pointermove',function(ev){zx=ev.clientX/W-.5;zy=ev.clientY/H-.5;wach()});
+    addEventListener('scroll',function(){if(ruhig||window.pageYOffset>H)return;zy=-window.pageYOffset/H*.9;wach()},{passive:true});
+    var alt=W,uhr;addEventListener('resize',function(){clearTimeout(uhr);uhr=setTimeout(function(){if(sek.clientWidth!==alt||Math.abs(sek.clientHeight-H)>2){alt=sek.clientWidth;plan=[];anfang(true)}},120)});
+  }
+})();
 })();
 </script></body></html>
