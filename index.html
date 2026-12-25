@@ -8,7 +8,7 @@
 <section class="schicht" id="oben"><img src="bilder/tal.jpg" alt="Mason steht im hohen Gras vor dem abgestürzten Raumschiff Heron 3">
   <a class="marke" href="#oben"><img src="bilder/symbol.png" alt="">Für Windows</a>
   <div class="start"><h1>Hallmoon</h1>
-    <div class="unterzeile"><a class="knopf pc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><button class="knopf handy" data-teilen>Link für den PC teilen</button>
+    <div class="unterzeile"><div class="laden"><a class="knopf pc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><button class="knopf zweit handy" data-teilen>Link an deinen PC schicken</button><p class="dazu">Launcher und Spiel in einem Download. Für Windows-PCs.</p></div>
       <p>2055. Dein Schiff liegt im Gras, du hast ein Unterhemd an und zehn Teile einer Rakete vor dir.</p></div>
     <p class="meldung" role="status"></p></div>
 </section>
@@ -17,11 +17,11 @@
 <section class="flach" id="tasche"><div class="text"><h2>Deine Rakete ist das Bordbuch</h2><p>Jede Aufgabe füllt sie ein Stück. Zehn Teile hat sie, vier davon mit zusammen 80 Aufgaben kannst du heute spielen.</p></div><figure><img src="bilder/tasche.jpg" loading="lazy" alt="Die Tasche im Spiel: links die Rakete mit den Aufgaben, in der Mitte Mason, rechts Vorrat und Werkstatt"></figure></section>
 <section class="flach" id="ruestung"><h2>Vom Schrott zur Keramik</h2><div class="reihe" tabindex="0" aria-label="Vier Rüstungen"><img src="bilder/ruestungen.jpg" loading="lazy" alt="Mason in vier Rüstungen: Schrott, Kupfer, Stahl, Keramik"><ul><li>Schrott<span>Blech vom Wrack auf Gurten</span></li><li>Kupfer<span>Platten auf einer Lederjacke</span></li><li>Stahl<span>Brustpanzer über der Weste</span></li><li>Keramik<span>Kacheln gegen die Hitze</span></li></ul></div></section>
 <section class="schicht" id="mond"><img src="bilder/mond.jpg" loading="lazy" alt="Eine Rakete steht neben einer kleinen Basis auf dem Mond, am Himmel die Erde"><div class="text"><h2>Danach wird es still</h2><p>Kapitel 2 spielt auf dem Mond. Keine Luft, kein Geräusch außer deinem Atem, und eine Basis, die mit dir wächst.</p></div></section>
-<section class="flach" id="holen"><div><h2>Hol es dir</h2><a class="knopf pc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><button class="knopf handy" data-teilen>Link für den PC teilen</button><p class="meldung" role="status"></p>
+<section class="flach" id="holen"><div><h2>Hol es dir</h2><a class="knopf pc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><button class="knopf zweit handy" data-teilen>Link an deinen PC schicken</button><p class="dazu">Launcher und Spiel in einem Download. Für Windows-PCs.</p><p class="meldung" role="status"></p>
   <p class="klein">Hallmoon ist noch früh in der Entwicklung. Es fehlt noch viel, manches geht kaputt, und es kommt laufend etwas dazu. Mehrspieler auf der Erde ist in Arbeit.</p><p class="klein">Du brauchst einen PC mit Windows 10 oder 11, 64 Bit, und rund 13 GB freien Platz. Getestet ist Hallmoon bisher auf einem PC mit 16 GB Arbeitsspeicher und einer Grafikkarte mit 8 GB.</p></div>
-  <ol><li><div><b>Setup starten</b><p>Du lädst eine kleine Datei. Doppelklick, Ordner aussuchen, fertig.</p></div></li>
+  <ol><li><div><b>Setup starten</b><p>Du lädst eine kleine Datei, das ist der Launcher. Doppelklick, Ordner aussuchen, fertig.</p></div></li>
   <li><div><b>Falls Windows nachfragt</b><p>Bei neuen Programmen zeigt Windows manchmal eine blaue Warnung. Hast du die Datei von dieser Seite, dann klick auf „Weitere Informationen“ und „Trotzdem ausführen“.</p></div></li>
-  <li><div><b>Der Launcher holt das Spiel</b><p>Du kannst jederzeit anhalten und später weiterladen. Updates kommen danach von selbst.</p></div></li></ol></section>
+  <li><div><b>Der Launcher holt das Spiel</b><p>Du kannst jederzeit anhalten und später weiterladen. Updates kommen danach auch über den Launcher.</p></div></li></ol></section>
 </main>
 <footer><span>© 2026 Hallmoon</span><span>Diese Seite setzt keine Cookies und zählt keine Besucher. Sie liegt bei GitHub.</span></footer>
 <svg class="rakete" viewBox="0 0 60 470" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3d"/><stop offset=".45" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2bf0"/></linearGradient><clipPath id="c"><rect id="f" x="0" y="470" width="60" height="470"/></clipPath></defs><g id="r"></g></svg>
@@ -29,10 +29,9 @@
 <script>
 (function(){
   var handy=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
-  document.querySelectorAll('.pc').forEach(function(a){if(handy)a.style.display='none'});document.querySelectorAll('.handy').forEach(function(a){if(handy)a.style.display='inline-block'});
+  document.querySelectorAll('.handy').forEach(function(a){if(handy)a.style.display='inline-block'});
   function sag(t){document.querySelectorAll('.meldung').forEach(function(m){m.textContent=t})}
-  if(handy)sag('Hallmoon läuft auf Windows-PCs, nicht auf dem Handy.');
-  document.querySelectorAll('[data-setup]').forEach(function(a){a.href=window.HALLMOON.setup;a.addEventListener('click',function(){sag('Der Download läuft. Danach die Datei Hallmoon_Setup öffnen.');if(a.closest('#oben'))setTimeout(function(){document.getElementById('holen').scrollIntoView()},900)})});
+  document.querySelectorAll('[data-setup]').forEach(function(a){a.href=window.HALLMOON.setup;a.addEventListener('click',function(ev){if(handy){ev.preventDefault();sag('Hallmoon läuft nur auf Windows-PCs. Öffne diese Seite am PC und klick dort auf Download.');return}sag('Der Download läuft. Danach die Datei Hallmoon_Setup öffnen.');if(a.closest('#oben'))setTimeout(function(){document.getElementById('holen').scrollIntoView()},900)})});
   document.querySelectorAll('[data-teilen]').forEach(function(b){b.addEventListener('click',function(){var u=location.href.split('#')[0];if(navigator.share)navigator.share({title:'Hallmoon',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){sag('Link kopiert.')});else sag(u)})});
   // Rakete: zehn Teile, unten Flossen, oben Spitze
   var r=document.getElementById('r'),n='http://www.w3.org/2000/svg',leer='',i;function halb(y){return y<100?17*Math.sqrt(Math.max(0,1-Math.pow((100-y)/100,2))):y<410?17:17+11*Math.pow((y-410)/50,1.2)}
