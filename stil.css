@@ -27,6 +27,7 @@ h3{text-wrap:balance;font-weight:600;font-size:clamp(22px,1.7vw,32px);line-heigh
 #oben canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}#oben.fels canvas{opacity:1}#oben.fels::after{opacity:0}@media(hover:hover){#oben.fels{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg stroke='%231a0d2c' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M13 13l3-3 21 21-3 3z' fill='%23e9b98a'/%3E%3Cpath d='M3 24C4 12 12 4 24 3c-5 2-8 5-10 8l-3 3c-3 2-6 5-8 10z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") 5 22,crosshair}}
 .warte #oben .blick{opacity:0}
 .marke{position:absolute;top:clamp(16px,3vh,34px);left:var(--rand);display:block}.marke img{width:clamp(40px,3.2vw,60px);height:auto}
+.sprache{position:absolute;top:clamp(16px,3vh,34px);left:calc(var(--rand) + clamp(56px,4.4vw,84px));height:clamp(40px,3.2vw,60px);display:flex;align-items:center;padding:0 10px;font-weight:600;font-size:clamp(16px,1.1vw,20px);text-decoration:none;text-shadow:0 1px 10px #000,0 0 3px #000}.sprache:hover{text-decoration:underline}
 .tipp{position:absolute;top:clamp(16px,3vh,34px);right:var(--rand);height:clamp(40px,3.2vw,60px);display:none;align-items:center;font-weight:600;font-size:clamp(16px,1.1vw,20px);text-shadow:0 1px 10px #000,0 0 3px #000;transition:opacity .5s}
 .fels .tipp{display:flex}.tipp.weg{opacity:0}
 .titel{width:100%;position:relative}
@@ -63,7 +64,7 @@ h1{font-weight:900;text-transform:uppercase;font-size:min(calc((100vw - 2*var(--
 /* Ruestungen */
 #ruestung{background:#120a1f;padding:clamp(70px,12vh,170px) 0 0}#ruestung .text{padding:0 var(--rand)}
 .anprobe{position:relative;margin-top:clamp(34px,6vh,80px)}.anprobe input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.figuren{display:grid;grid-template-columns:repeat(4,1fr)}.figuren li{position:relative;overflow:hidden}.figuren img{width:100%;aspect-ratio:760/1180;object-fit:cover;object-position:50% 30%}
+.figuren{display:grid;grid-template-columns:repeat(4,1fr);margin-right:var(--rand)}.figuren li{position:relative;overflow:hidden}.figuren img{width:100%;aspect-ratio:760/1180;object-fit:cover;object-position:50% 30%}
 .figuren div{position:absolute;inset:auto 0 0;padding:130px clamp(20px,2vw,44px) clamp(26px,3vw,56px);background:linear-gradient(0deg,#120a1f 0,rgba(18,10,31,.84) 42%,rgba(18,10,31,0))}.figuren p{color:#e4daf1;line-height:1.4;margin-top:4px}
 .wahl{display:none}
 
@@ -101,7 +102,7 @@ footer{background:var(--tief);padding:30px var(--rand) 44px;display:flex;flex-wr
   #hoehle{min-height:max(100svh,150vw)}
   #springer{display:block;min-height:0;padding:0 0 10px;background:linear-gradient(#040307,#120a1f 45%);--verlauf:none}#springer>picture{position:relative;z-index:0;display:block;aspect-ratio:5/6;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}#springer .text{max-width:none;padding:0 var(--rechts) 0 var(--rand);margin-top:-18px;position:relative}
   #ruestung{padding-top:84px}#ruestung .text{padding-right:var(--rechts)}
-  .figuren{display:block;position:relative;aspect-ratio:4/5}.figuren li{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}.figuren img{height:100%;aspect-ratio:auto;object-position:50% 0}.figuren div{padding:90px var(--rand) 22px}
+  .figuren{display:block;position:relative;aspect-ratio:4/5;margin-right:0}.figuren li{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}.figuren img{height:100%;aspect-ratio:auto;object-position:50% 0}.figuren div{padding:90px var(--rand) 22px}
   #r1:checked~.figuren li:nth-child(1),#r2:checked~.figuren li:nth-child(2),#r3:checked~.figuren li:nth-child(3),#r4:checked~.figuren li:nth-child(4){opacity:1;visibility:visible;transition:opacity .28s;z-index:1}
   .wahl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px var(--rechts) 0 var(--rand)}.wahl label{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;background:#261739;font-weight:600;font-size:clamp(15px,3.9vw,20px);cursor:pointer;touch-action:manipulation;transition:background .2s}
   #r1:checked~.wahl label[for=r1],#r2:checked~.wahl label[for=r2],#r3:checked~.wahl label[for=r3],#r4:checked~.wahl label[for=r4]{background:#fff;color:#1a0d2c}
