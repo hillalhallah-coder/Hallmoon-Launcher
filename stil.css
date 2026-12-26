@@ -54,7 +54,7 @@ h1{font-weight:900;text-transform:uppercase;font-size:min(calc((100vw - 2*var(--
 #hoehle picture img{object-position:100% 100%}#hoehle .fern{filter:brightness(.13) saturate(.7);z-index:-4}
 #hoehle .nah{z-index:-3;-webkit-mask-image:var(--licht);mask-image:var(--licht);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;filter:brightness(1.12)}
 #hoehle .text{position:relative;text-shadow:0 0 22px #000,0 0 6px #000}
-.stab{position:absolute;z-index:-1;width:7px;height:46px;margin:-40px 0 0 -3px;border-radius:4px;background:linear-gradient(#f3fffb,#a5ffe4 45%,#3fd8b4);box-shadow:0 0 10px 3px rgba(150,255,226,.9),0 0 46px 16px rgba(80,235,195,.5);transform-origin:50% 100%;transform:rotate(var(--w));animation:steck .42s cubic-bezier(.3,1.7,.5,1) backwards}
+.stab{position:absolute;z-index:-1;width:7px;height:46px;margin:-40px 0 0 -3px;border-radius:4px;background:linear-gradient(#fff6dc,#ffc25a 22%,#ff7d22 40%,#6b4a2d 42%,#46301e);box-shadow:0 -14px 12px 4px rgba(255,196,96,.85),0 -14px 50px 18px rgba(255,136,46,.5);transform-origin:50% 100%;transform:rotate(var(--w));animation:steck .42s cubic-bezier(.3,1.7,.5,1) backwards}
 @keyframes steck{from{transform:translateY(-46px) rotate(calc(var(--w) - 34deg));opacity:0}}
 
 /* Springer */
