@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hallmoon: survival in the year 2055, for Windows</title>
 <meta name="description" content="2055. Your ship lies wrecked in the grass and you start in your undershirt. Gather, dig, build, and put your rocket back together piece by piece."><meta name="theme-color" content="#150b26">
-<meta property="og:title" content="Hallmoon"><meta property="og:description" content="One wreck, one valley, a rocket in ten parts. Work your way up to the Moon."><meta property="og:image" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/bilder/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A green valley with the wreck of the Heron 3, seen through a hole in the rock"><meta property="og:url" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/en.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Hallmoon"><meta property="og:description" content="One wreck, one valley, a rocket in ten parts. Work your way up to the Moon."><meta property="og:image" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/bilder/vorschau.jpg?v=2612"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A green valley with the wreck of the Heron 3, seen through a hole in the rock"><meta property="og:url" content="https://hillalhallah-coder.github.io/Hallmoon-Launcher/en.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://hillalhallah-coder.github.io/Hallmoon-Launcher/en.html"><link rel="alternate" hreflang="de" href="https://hillalhallah-coder.github.io/Hallmoon-Launcher/">
 
 <link rel="icon" href="bilder/symbol.png"><link rel="apple-touch-icon" href="bilder/symbol.png">
 <link rel="preload" as="font" type="font/ttf" href="schrift/Outfit-Black.ttf" crossorigin><link rel="preload" as="font" type="font/ttf" href="schrift/Outfit-Regular.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=3fbd0b84">
+<link rel="stylesheet" href="stil.css?v=2bb3dfd3">
 <script>/* Fels vor dem Tal nur, wenn das Geraet es kann. Nach 2,5 s ist das Tal in jedem Fall zu sehen */if(window.WebGLRenderingContext){document.documentElement.className='warte';setTimeout(function(){document.documentElement.classList.remove('warte')},2500)}</script></head>
 <body>
 <main>
@@ -36,7 +36,7 @@
   <picture class="nah" aria-hidden="true"><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/hoehle_hoch.webp"><img src="bilder/hoehle_quer.webp" loading="lazy" alt=""></picture>
   <div class="text"><h2>It is dark down there</h2><p>There is copper in the walls, and iron further down. Glow sticks show you the way back.</p><p class="hinweis" aria-hidden="true">Tap the wall to place one.</p></div></section>
 
-<section class="voll" id="springer"><picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/springer_hoch.webp"><img src="bilder/springer_quer.webp" loading="lazy" alt="Mason in his undershirt facing a Leaper, a four-legged machine with yellow light under its belly"></picture>
+<section class="voll" id="springer" style="display:none"><picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="bilder/springer_hoch.webp"><img src="bilder/springer_quer.webp" loading="lazy" alt="Mason in his undershirt facing a Leaper, a four-legged machine with yellow light under its belly"></picture>
   <div class="text"><h2>Leapers will not wait until you are done</h2><p>Dodge the jump. Right after it lands, every hit counts double.</p></div></section>
 
 <section id="ruestung"><div class="text"><h2>From scrap to ceramic</h2><p>You can build scrap and copper today. Steel and ceramic arrive with the next parts of the rocket.</p></div>
@@ -54,8 +54,21 @@
   <div class="laden"><a class="knopf" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download Hallmoon</a><p class="dazu">Launcher and game in one download. For&nbsp;Windows&nbsp;PCs.</p><button class="knopf zweit handy" data-teilen>Send the link to your PC</button><p class="meldung" role="status"></p></div>
   <p class="klein">This is a free alpha. The finished version will cost money later. Hallmoon is early in development: a lot is still missing, some things break, and new things keep coming. Multiplayer on Earth is in the works.</p><p class="klein">You need a PC with Windows 10 or 11, 64-bit, and about 13 GB of free space. So far Hallmoon has been tested on one PC with 16 GB of RAM and an 8 GB graphics card.</p></div>
   <ol><li><div><h3>Run the setup</h3><p>You download one small file, the launcher. Double-click it, pick a folder, done. The launcher is in German for now, the game itself starts in English.</p></div></li>
-  <li><div><h3>If Windows asks</h3><p>Windows sometimes shows a blue warning for new programs. If you got the file from this page, click “More info” and then “Run anyway”.</p></div></li>
-  <li><div><h3>The launcher gets the game</h3><p>You can pause at any time and continue later. Updates arrive through the launcher too.</p></div></li></ol></section>
+  <li><div><h3>If you get a warning</h3><p>With new programs, browsers and Windows sometimes ask first. The pictures further down show you what to do.</p></div></li>
+  <li><div><h3>The launcher gets the game</h3><p>You can pause at any time and continue later. Updates arrive through the launcher too.</p></div></li></ol>
+  <div class="warn" data-b="edge"><div class="warnkopf"><div><h3>Is your browser or Windows warning you?</h3><p>Hallmoon is new and not digitally signed yet, so Windows does not recognize the file. Only continue if you got it from this page.</p></div>
+    <div class="warnwahl" role="group" aria-label="Your browser"><button type="button" data-b="edge">Edge</button><button type="button" data-b="chrome">Chrome</button><button type="button" data-b="firefox">Firefox</button></div></div>
+  <div class="warnbilder">
+    <figure><div class="bild browser" aria-hidden="true"><i></i><div class="blase"><span class="datei">Hallmoon_Setup.exe</span><span class="taste" data-nur="edge">Keep</span><span class="taste" data-nur="chrome">Keep</span><span class="taste" data-nur="firefox">Allow download</span></div></div>
+      <figcaption><span data-nur="edge">Point at the file in the top right, click the three dots, then “Keep”. If Edge asks again, open up the message and click “Keep anyway”.</span><span data-nur="chrome">Open the downloads in the top right and click “Keep”. Sometimes the button says “Download suspicious file”.</span><span data-nur="firefox">Click the arrow in the top right, then the file, then “Allow download”.</span></figcaption></figure>
+    <figure><div class="bild windows" aria-hidden="true"><b>Windows protected your PC</b><u></u><u></u><span class="link">More info</span></div>
+      <figcaption>Open the file. If a blue window appears, click “More info”.</figcaption></figure>
+    <figure><div class="bild windows" aria-hidden="true"><b>Windows protected your PC</b><u></u><u></u><div class="reihe"><span class="taste">Run anyway</span><span class="aus">Don't run</span></div></div>
+      <figcaption>Now there is a “Run anyway” button. Click it and the setup starts.</figcaption></figure></div>
+  <details><summary>No button to continue?</summary>
+    <p>If the message says “Smart App Control”, your Windows 11 blocks new unsigned programs completely. Hallmoon does not work on this PC right now. Leave the protection on. It will only work there once Hallmoon is digitally signed.</p>
+    <p>If your Windows runs in S mode, it only allows apps from the Microsoft Store. Hallmoon does not work there either.</p>
+    <p>If it says anything about a virus, stop and delete the file.</p></details></div></section>
 </main>
 <footer><span>© 2026 Hallmoon</span><span>All images are from the game.</span><span>This page sets no cookies and counts no visitors. It is hosted on GitHub.</span></footer>
 <svg class="rakete" viewBox="0 0 84 500" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="490" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3d"/><stop offset=".42" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2bf0"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffc56b"/><stop offset="1" stop-color="#ff6a2e" stop-opacity="0"/></linearGradient><clipPath id="c"><rect id="f" width="84" height="500" y="500"/></clipPath></defs>
@@ -74,9 +87,13 @@ if(matchMedia('(pointer:coarse)').matches)ein('.tipp').textContent='Tap the rock
 function sag(b,t){alle('.meldung').forEach(function(m){m.textContent=''});b.closest('.laden').querySelector('.meldung').textContent=t}
 alle('[data-setup]').forEach(function(a){if(window.HALLMOON)a.href=HALLMOON.setup;a.addEventListener('click',function(ev){
   if(handy){ev.preventDefault();sag(a,'Hallmoon runs on Windows PCs only. Open this page on your PC and click Download there.');var t=a.closest('.laden').querySelector('[data-teilen]');t.classList.remove('ruf');void t.offsetWidth;t.classList.add('ruf');return}
-  alle('.meldung').forEach(function(m){m.textContent='The download is running. Then open the file Hallmoon_Setup.'});if(a.closest('#oben'))setTimeout(function(){ein('#holen').scrollIntoView()},900)})});
+  alle('.meldung').forEach(function(m){m.textContent='Your download is running. Open the file Hallmoon_Setup when it is done. If you get a warning, the pictures further down will help.'});if(a.closest('#oben'))setTimeout(function(){ein('#holen').scrollIntoView()},900)})});
 alle('[data-teilen]').forEach(function(b){b.addEventListener('click',function(){var u=location.href.split('#')[0];
   if(navigator.share)navigator.share({title:'Hallmoon',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){sag(b,'Link copied.')},function(){sag(b,u)});else sag(b,u)})});
+
+/* Warnung in Bildern: den eigenen Browser erkennen, umschalten geht immer. Opera, Brave und Vivaldi zeigen dieselben Knoepfe wie Chrome */
+var warn=ein('.warn'),br=navigator.userAgent;function browser(b){warn.dataset.b=b;alle('.warnwahl button').forEach(function(k){k.setAttribute('aria-pressed',k.dataset.b===b)})}
+browser(/Edg\//.test(br)?'edge':/Firefox\//.test(br)?'firefox':'chrome');alle('.warnwahl button').forEach(function(k){k.addEventListener('click',function(){browser(k.dataset.b)})});
 
 /* Rakete: zehn Teile, unten Flossen, oben Spitze */
 var rak=ein('.rakete'),ns='http://www.w3.org/2000/svg',pfade=[],i;
