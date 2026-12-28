@@ -1,0 +1,4 @@
+# Lokale Logs und Claude-Einstellungen
+.claude-designlog-hooks.log
+*.log
+.claude/
