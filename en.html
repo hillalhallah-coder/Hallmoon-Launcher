@@ -6,7 +6,19 @@
 <script>if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))document.documentElement.className='am-handy'</script>
 <link rel="icon" href="bilder/symbol.png"><link rel="apple-touch-icon" href="bilder/symbol.png">
 <link rel="preload" as="font" type="font/ttf" href="schrift/Outfit-Black.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=1965172a"></head>
+<link rel="stylesheet" href="stil.css?v=1965172a">
+<style>
+.systeme{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hm a.knopf.versuch{box-shadow:0 0 0 2px #ffc3df inset;background:rgba(24,7,36,.78);color:#fff1f8}
+.hm a.knopf.versuch:hover{background:#562342}
+#linux{padding:60px max(24px,6vw);scroll-margin-top:12px;background:#251434;color:#fff4fb}
+#linux h2{font-size:clamp(34px,4.5vw,58px);margin-bottom:20px}
+#linux p,#linux details{max-width:48em;margin-top:16px}
+#linux .knopf{margin:20px 0 8px}#linux code{overflow-wrap:anywhere;color:#ffdaec}
+#linux summary{cursor:pointer;color:#ffbcdd}#linux small{display:block;color:#ecd1e7;max-width:58em;padding:8px 0}
+@media(max-width:740px){.systeme .knopf{font-size:17px;min-height:50px;padding:0 22px}}
+</style>
+</head>
 <body><div class="hm">
 <main>
 <section class="kopf" id="oben">
@@ -15,9 +27,9 @@
 <div class="inhalt" style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:24px">
 <h1 class="wort">HALLMOON</h1>
 <p style="font-size:1.2em;line-height:1.4;max-width:19em;text-wrap:balance">2055. Your ship lies in the grass, and you start with empty hands.</p>
-<a class="knopf nurpc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download the launcher</a>
+<div class="systeme nurpc"><a class="knopf nurpc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download for Windows</a><a class="knopf versuch" href="#linux">Linux test version</a></div>
 <button class="knopf nurhandy" type="button" data-teilen>Send the link to my PC</button>
-<p class="nurpc">Free for Windows. The launcher then downloads the game.</p><p class="nurhandy" style="color:#ffd3e6;max-width:22em">Hallmoon runs on Windows PCs. Send yourself the link and download the launcher there.</p>
+<p class="nurpc">Free for Windows. The Linux test version uses Wine.</p><p class="nurhandy" style="color:#ffd3e6;max-width:22em">Hallmoon runs on Windows PCs. Send yourself the link and download the launcher there.</p>
 <p class="meldung" role="status" style="max-width:28em"></p>
 </div></section>
 <section style="padding:72px max(24px,6vw) 96px"><h2 style="padding-bottom:48px">Build a life out here</h2>
@@ -29,11 +41,17 @@
 <section class="mond"><img src="bilder/mond_pink.webp" loading="lazy" alt="A rocket stands next to a moon base with Earth in the sky"><div style="position:relative;z-index:2;max-width:470px;display:flex;flex-direction:column;gap:18px"><h2>The Moon comes later</h2><p>You can build your rocket today. We are remaking the Moon right now.</p></div></section>
 <section id="holen" style="padding:88px max(24px,6vw) 72px;display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between"><h2>How to get in</h2>
-<a class="knopf nurpc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download the launcher</a>
+<div class="systeme nurpc"><a class="knopf nurpc" data-setup href="https://github.com/hillalhallah-coder/Hallmoon-Launcher/releases/latest/download/Hallmoon_Setup.exe">Download for Windows</a><a class="knopf versuch" href="#linux">Linux test version</a></div>
 <button class="knopf nurhandy" type="button" data-teilen>Send the link to my PC</button>
 <p class="meldung" role="status" style="flex-basis:100%"></p></div>
-<ol class="schritte"><li><h3>1. Run the setup</h3><p style="padding-top:6px">Double-click Hallmoon_Setup and pick a folder. The launcher is in German for now, the game starts in English.</p></li><li><h3>2. Let it load the game</h3><p style="padding-top:6px">The launcher does that. You can pause and continue at any time.</p></li><li><h3>3. Play</h3><p style="padding-top:6px">New updates arrive through the launcher too.</p></li></ol>
+<ol class="schritte"><li><h3>1. Windows setup</h3><p style="padding-top:6px">Double-click Hallmoon_Setup and pick a folder. The launcher is in German for now, the game starts in English.</p></li><li><h3>2. Let it load the game</h3><p style="padding-top:6px">The launcher does that. You can pause and continue at any time.</p></li><li><h3>3. Play</h3><p style="padding-top:6px">New updates arrive through the launcher too.</p></li></ol>
 <div class="mehr"><details><summary>Is Windows or your browser warning you?</summary><p>Hallmoon is new and not digitally signed yet, so Windows does not recognize the file. Only continue if you got it from this page.</p><p><strong>In your browser:</strong> Open the downloads in the top right. In Chrome click “Keep”, in Edge the three dots and then “Keep”, in Firefox “Allow download”.</p><p><strong>Blue Windows screen:</strong> Click “More info”, then “Run anyway”.</p><p><strong>No button to continue?</strong> If it says “Smart App Control”, or your Windows runs in S mode, Hallmoon does not work on this PC right now. Leave the protection on.</p><p>If it says anything about a virus, stop and delete the file.</p></details><details><summary>Will it run on my PC?</summary><p>You need Windows 10 or 11, 64-bit, and about 13 GB of free space. So far Hallmoon has been tested on one PC with 16 GB of RAM and an 8 GB graphics card.</p></details><details><summary>How finished is the game?</summary><p>It is a free alpha. A lot is missing and some things break. The finished version will cost money later.</p><p>Playing together works on the same Wi-Fi, not over the internet yet.</p></details></div>
+</section><section id="linux" aria-labelledby="linux-titel"><h2 id="linux-titel">How to start on Linux</h2>
+<p>For Linux x86-64. The launcher runs on Linux. The Windows game uses Wine. Single-player only. The game launch has not been verified on Linux yet.</p>
+<a class="knopf" download="Hallmoon_Linux.pyz" href="Hallmoon_Linux.pyz?v=5b703df5c6ad">Download Linux test version</a>
+<small>Requires Python 3.11 or newer, PySide6, PyCryptodomex and 64-bit Wine. Allow at least 16 GB for the game plus space for Wine. An update keeps the old version and needs room for a second copy.</small>
+<p>In the download folder, open a terminal and run <code dir="ltr">python3 -IB Hallmoon_Linux.pyz</code></p><p>Choose the game folder, then select “Spiel herunterladen”. To update later, open the launcher and choose “Auf Updates prüfen” and “Update laden”. The interface is currently in German.</p>
+<details><summary>Debian 13 packages and SHA-256</summary><p><code>python3-pyside6.qtwidgets python3-pycryptodome qt6-image-formats-plugins wine</code></p><p>SHA-256<br><code>5b703df5c6ad6df223f563477c2b6eff71ac00960319f218fe45cb8f8321c810</code></p></details>
 </section></main>
 <footer style="padding:28px max(24px,6vw) 40px;display:flex;flex-wrap:wrap;gap:6px 32px;font-size:16px;color:#d9c3dc"><span>© 2026 Hallmoon</span><span>Scenes from the game. The title and Moon images are edited.</span><span>This page sets no cookies and counts no visitors. It is hosted on GitHub.</span></footer>
 </div>
